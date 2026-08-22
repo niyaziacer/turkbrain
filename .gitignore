@@ -1,0 +1,49 @@
+# türkbrain — .gitignore
+# Kritik: bu klasörde gerçek hasta/analiz verisi üretilip biriktiği için
+# aşağıdaki desenler KVKK açısından asla repoya girmemeli.
+
+# --- Python ---
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.Python
+
+# --- Çalışma zamanı ve hasta verisi ---
+# Not: FastSurfer/FreeSurfer çıktı ağacı çok sayıda farklı uzantı üretir
+# (.mgz, .lta, .surf, .w, .stats, .json, .log ...). Tek tek uzantı eklemeye
+# güvenmek yerine, hasta verisi üretilen KLASÖRLERİN TAMAMINI, içindeki
+# yapı ne olursa olsun, isimleriyle dışlıyoruz — bu daha sağlam bir savunma.
+webapp_uploads/
+webapp_output/
+webapp_jobs.sqlite3
+flask_secret.key
+data/
+output/
+*_stats/
+*.nii
+*.nii.gz
+*.mgz
+*.stats
+*.lta
+*.surf
+*.w
+report_*.html
+
+# --- Dış bağımlılıklar (install_fastsurfer.sh ile ayrıca klonlanıyor) ---
+FastSurfer/
+
+# --- Lisans dosyası (FreeSurfer) — kişisel/kuruma özel, asla paylaşılmaz ---
+license.txt
+freesurfer/
+
+# --- Loglar ---
+*.log
+flask.log
+
+# --- OS / editör ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

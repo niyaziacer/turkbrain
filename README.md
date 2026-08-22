@@ -91,3 +91,7 @@ raporları bilinçli olarak dışlıyor — bunlar gerçek MR analiz çıktılar
 içerebilir ve KVKK kapsamında repoya girmemeli. `docs/screenshots/`
 altındaki örnek görseller ise (yukarıda açıklandığı gibi) gerçek bir hastaya
 değil, herkese açık MNI152 şablonuna aittir.
+
+---
+
+**Geliştiren:** Prof. Dr. Niyazi Acer (emekli öğretim üyesi)

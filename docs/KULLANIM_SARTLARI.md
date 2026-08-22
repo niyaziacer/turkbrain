@@ -118,7 +118,7 @@ Bu belge, sistemin gelişimine ve hukuki danışmanlık sürecinin sonuçlarına
 
 ## 12. İletişim
 
-`[Ad / e-posta — eklenecek]`
+Prof. Dr. Niyazi Acer (emekli öğretim üyesi) — e-posta: `[eklenecek]`
 
 ---
 
@@ -127,3 +127,5 @@ Bu belge, sistemin gelişimine ve hukuki danışmanlık sürecinin sonuçlarına
 *v0.1, 22 Ağustos 2026: İlk taslak, hukuki incelemeye sunulmak üzere hazırlandı.*
 
 *v0.2, 22 Ağustos 2026: Madde 9 (Sorumluluğun Sınırlandırılması ve Garanti Reddi) eklendi — MRICloud'un kullanım şartlarından esinlenilmiştir, veri koruma taahhütlerini sınırlamayacak şekilde daraltılmıştır.*
+
+*v0.3, 22 Ağustos 2026: Madde 12 (İletişim) doldu — geliştirici bilgisi (Prof. Dr. Niyazi Acer, emekli öğretim üyesi) eklendi; e-posta adresi hâlâ eklenecek.*

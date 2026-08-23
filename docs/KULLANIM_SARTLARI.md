@@ -110,7 +110,7 @@ Bu madde, Madde 4 ve Madde 7'de belirtilen veri koruma taahhütlerini (defacing,
 
 Sistem hasta kimliğini bilmediği için, KVKK kapsamındaki "ilgili kişi" haklarının (bilgi talep etme, silme talep etme, itiraz vb.) doğrudan türkbrain'e yöneltilmesi mümkün değildir. Bu haklar, hastanın kendi hekimi / tedavi kurumu (veri sorumlusu) üzerinden kullanılmalıdır. Bu modelin KVKK açısından yeterliliği, hukuki incelemeyle teyit edilmelidir.
 
-Hesap sahibi kullanıcılar (hekimler), kendi hesap bilgilerinin silinmesini `[iletişim kanalı — eklenecek]` üzerinden talep edebilir.
+Hesap sahibi kullanıcılar (hekimler), kendi hesap bilgilerinin silinmesini `acerniyazi@gmail.com` üzerinden talep edebilir.
 
 ## 11. Değişiklikler
 
@@ -118,7 +118,7 @@ Bu belge, sistemin gelişimine ve hukuki danışmanlık sürecinin sonuçlarına
 
 ## 12. İletişim
 
-Prof. Dr. Niyazi Acer (emekli öğretim üyesi) — e-posta: `[eklenecek]`
+Prof. Dr. Niyazi Acer (emekli öğretim üyesi) — e-posta: `acerniyazi@gmail.com`
 
 ---
 
@@ -129,3 +129,5 @@ Prof. Dr. Niyazi Acer (emekli öğretim üyesi) — e-posta: `[eklenecek]`
 *v0.2, 22 Ağustos 2026: Madde 9 (Sorumluluğun Sınırlandırılması ve Garanti Reddi) eklendi — MRICloud'un kullanım şartlarından esinlenilmiştir, veri koruma taahhütlerini sınırlamayacak şekilde daraltılmıştır.*
 
 *v0.3, 22 Ağustos 2026: Madde 12 (İletişim) doldu — geliştirici bilgisi (Prof. Dr. Niyazi Acer, emekli öğretim üyesi) eklendi; e-posta adresi hâlâ eklenecek.*
+
+*v0.4, 23 Ağustos 2026: E-posta adresi (acerniyazi@gmail.com) Madde 10 ve Madde 12'ye eklendi.*

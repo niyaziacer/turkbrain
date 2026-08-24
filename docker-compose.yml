@@ -1,0 +1,43 @@
+# türkbrain — Docker Compose
+#
+# Kullanım:
+#   docker compose build
+#   docker compose up -d
+#   http://localhost:5000
+#
+# Ayrıntılı kurulum rehberi için bkz. docs/DOCKER_KURULUM.md.
+
+services:
+  turkbrain:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: turkbrain:local
+    container_name: turkbrain
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    volumes:
+      # Kalıcı veri: upload/çıktı/iş kuyruğu veritabanı/oturum anahtarı.
+      # "docker compose down" bu veriyi SİLMEZ — sadece bu satırı kaldırırsan
+      # ya da volume'ü elle silersen (docker volume rm) kaybolur.
+      - turkbrain_data:/data
+      # FreeSurfer lisans dosyası — SALT OKUNUR (:ro) mount, imaja asla
+      # gömülmez. Varsayılan olarak bu compose dosyasıyla aynı klasördeki
+      # license.txt'yi bekler; farklı bir yerdeyse TURKBRAIN_LICENSE_PATH
+      # ortam değişkeniyle geç (bkz. docs/DOCKER_KURULUM.md).
+      - ${TURKBRAIN_LICENSE_PATH:-./license.txt}:/fs_license/license.txt:ro
+    # GPU erişimi — Docker Desktop (Windows/WSL2) + güncel NVIDIA sürücüsüyle
+    # genelde aşağıdaki "deploy" bloğu yeterli. Sorun yaşarsan bunun yerine
+    # (ya da bunun yanına) `gpus: all` satırını deneyebilirsin — sürüme göre
+    # ikisinden biri gerekebiliyor.
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+volumes:
+  turkbrain_data:

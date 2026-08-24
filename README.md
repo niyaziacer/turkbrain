@@ -46,6 +46,8 @@ verisi yok" bölümü.
 | `activate_turkbrain.sh` | Her yeni terminalde ortamı (FreeSurfer + venv) doğru sırayla aktive eder |
 | `RUNBOOK.md` | Doğrulanmış, adım adım felaket-kurtarma / yeniden kurulum notları |
 | `docs/KULLANIM_SARTLARI.md` | Kullanım Şartları ve Gizlilik Metni taslağı — hukuki incelemeye sunulmak üzere hazırlandı |
+| `Dockerfile`, `docker-compose.yml`, `.dockerignore` | Opsiyonel Docker kurulumu — bkz. `docs/DOCKER_KURULUM.md` |
+| `docs/DOCKER_KURULUM.md` | Docker ile kurulum rehberi (native WSL kurulumuna alternatif, opsiyonel) |
 
 ## Gereksinimler
 
@@ -72,6 +74,14 @@ python3 ~/turkbrain/app.py
 ```
 
 `http://localhost:5000` adresinde upload formu açılır.
+
+### Alternatif: Docker ile kurulum (opsiyonel)
+
+WSL/Linux/GPU sürücüleriyle uğraşmak istemeyen teknik meslektaşlar için
+Docker tabanlı bir kurulum yolu da var — resmi FastSurfer imajının üzerine
+kurulu, `docker compose up` ile ayağa kalkıyor. Native kurulumun **yerine
+geçmiyor**, ona alternatif ikinci bir seçenek. Ayrıntılar ve bilinen
+sınırlamalar için bkz. **`docs/DOCKER_KURULUM.md`**.
 
 ## Bilinen eksikler / yapılmayanlar
 

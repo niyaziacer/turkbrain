@@ -39,7 +39,14 @@ chmod +x ~/turkbrain/install_fastsurfer.sh
 bash ~/turkbrain/install_fastsurfer.sh
 ```
 
-Script içeriği (tam, doğrulanmış):
+Script içeriği (tam, doğrulanmış — **v2: hd-bet/quickshear/flask/openpyxl/
+weasyprint artık script'in KENDİ İÇİNDE, 5/7. adımda.** Önceki sürümde bu
+paketler script'in dışında, elle çalıştırılan ayrı bir komuttu (bkz. eski
+"4. Python bağımlılıkları" bölümü); bu, venv bir nedenle sıfırdan yeniden
+oluşturulduğunda sessizce kaybolmalarına yol açıyordu — yüz kaldırma
+(defacing) adımı fark edilmeden çalışmaz hale gelebiliyordu. Artık
+`install_fastsurfer.sh`'yi tek başına çalıştırmak yeterli, ayrıca hiçbir
+manuel paket kurulumu gerekmiyor):
 
 ```bash
 #!/usr/bin/env bash
@@ -49,18 +56,19 @@ set -e
 TURKBRAIN_DIR="$HOME/turkbrain"
 FASTSURFER_DIR="$TURKBRAIN_DIR/FastSurfer"
 
-echo "=== 1/6: Sistem paketleri ==="
+echo "=== 1/7: Sistem paketleri ==="
 sudo apt-get update
-sudo apt-get install -y --no-install-recommends wget git ca-certificates file
+sudo apt-get install -y --no-install-recommends wget git ca-certificates file \
+    libpango-1.0-0 libpangocairo-1.0-0 libgdk-pixbuf2.0-0 libffi-dev shared-mime-info
 
-echo "=== 2/6: uv kurulumu (FastSurfer'ın önerdiği paket yöneticisi) ==="
+echo "=== 2/7: uv kurulumu (FastSurfer'ın önerdiği paket yöneticisi) ==="
 if ! command -v uv >/dev/null 2>&1; then
   wget -qO- https://astral.sh/uv/install.sh | sh
   export PATH="$HOME/.local/bin:$PATH"
 fi
 uv --version
 
-echo "=== 3/6: FastSurfer'ı klonla (stable branch) ==="
+echo "=== 3/7: FastSurfer'ı klonla (stable branch) ==="
 mkdir -p "$TURKBRAIN_DIR"
 if [ ! -d "$FASTSURFER_DIR" ]; then
   git clone --branch stable https://github.com/Deep-MI/FastSurfer.git "$FASTSURFER_DIR"
@@ -69,11 +77,14 @@ else
 fi
 cd "$FASTSURFER_DIR"
 
-echo "=== 4/6: Python sanal ortamı (python3.12) ==="
+echo "=== 4/7: Python sanal ortamı (python3.12) ==="
 uv venv --python python3.12
 uv pip install --python .venv/bin/python -r requirements.txt
 
-echo "=== 5/6: Ortam değişkenleri (SIRA ÖNEMLİ: önce FreeSurfer, sonra venv aktivasyonu) ==="
+echo "=== 5/7: türkbrain uygulama bağımlılıkları (hd-bet, quickshear, flask, openpyxl, weasyprint) ==="
+uv pip install --python .venv/bin/python hd-bet quickshear flask openpyxl weasyprint
+
+echo "=== 6/7: Ortam değişkenleri (SIRA ÖNEMLİ: önce FreeSurfer, sonra venv aktivasyonu) ==="
 export FASTSURFER_HOME="$FASTSURFER_DIR"
 export FREESURFER_HOME="$HOME/freesurfer"
 if [ -f "$FREESURFER_HOME/SetUpFreeSurfer.sh" ]; then
@@ -86,7 +97,7 @@ fi
 source .venv/bin/activate
 export PYTHONPATH="${PYTHONPATH}:$PWD"
 
-echo "=== 6/6: GPU / kurulum doğrulama ==="
+echo "=== 7/7: GPU / kurulum doğrulama ==="
 python3 -c "
 import torch
 print('PyTorch surumu:', torch.__version__)
@@ -94,6 +105,8 @@ print('CUDA kullanilabilir mi:', torch.cuda.is_available())
 if torch.cuda.is_available():
     print('GPU:', torch.cuda.get_device_name(0))
 "
+python3 -c "import hd_bet; print('hd-bet: kurulu')" 2>/dev/null || echo "UYARI: hd-bet import edilemedi, 5/7 adımını kontrol et."
+command -v quickshear >/dev/null 2>&1 && echo "quickshear: kurulu (PATH'te bulundu)" || echo "UYARI: quickshear PATH'te bulunamadı, 5/7 adımını kontrol et."
 
 echo ""
 echo "=== Kurulum tamamlandi ==="
@@ -190,11 +203,16 @@ Klasör yapısı (çalışma zamanında otomatik oluşuyor):
 
 ## 4. Python bağımlılıkları
 
+**Artık burada elle yapılacak bir şey yok** — flask, openpyxl, weasyprint,
+hd-bet, quickshear ve weasyprint'in sistem kütüphaneleri (libpango vb.)
+`install_fastsurfer.sh`'nin 1/7 ve 5/7. adımlarına taşındı (bkz. yukarıdaki
+bölüm 1), böylece venv sıfırdan kurulduğunda bu paketler bir daha sessizce
+kaybolmuyor. Kontrol etmek istersen:
+
 ```bash
 source ~/turkbrain/activate_turkbrain.sh
-pip install flask openpyxl weasyprint
-sudo apt install -y libpango-1.0-0 libpangocairo-1.0-0 libgdk-pixbuf2.0-0 \
-    libffi-dev shared-mime-info
+python3 -c "import flask, openpyxl, weasyprint, hd_bet; print('hepsi kurulu')"
+command -v quickshear
 ```
 
 (`nibabel` FastSurfer'ın kendi bağımlılığı olduğu için venv'de zaten var —
@@ -259,6 +277,13 @@ nohup python3 app.py > ~/turkbrain/flask.log 2>&1 &
   tüm-serebellum tahmini bilinçli olarak gizlendi, sadece CerebNet'in
   lobül-bazlı tahmini gösteriliyor (`generate_report.py` içindeki
   `CEREBELLUM_ASEG_NAMES` seti).
+- **Yükleme "Yüz kaldırma (defacing) adımı başarısız oldu" hatasıyla
+  duruyor, HD-BET/quickshear bulunamıyor** — muhtemelen venv
+  `install_fastsurfer.sh`'nin eski (v1) sürümüyle kurulmuş ya da elle
+  sıfırdan yeniden oluşturulmuş; bu paketler artık script'in 5/7. adımında,
+  ayrıca kurmak gerekmiyor. Kontrol: `python3 -c "import hd_bet"` ve
+  `command -v quickshear` — ikisi de hata verirse `install_fastsurfer.sh`'yi
+  (güncel sürümünü) tekrar çalıştır.
 
 ---
 
@@ -271,14 +296,20 @@ nohup python3 app.py > ~/turkbrain/flask.log 2>&1 &
 - **Production WSGI sunucusu** — Flask'ın kendi geliştirme sunucusu üretime
   uygun değil (kendi uyarısı da bunu söylüyor).
 - **KVKK / etik onay / kurumsal bağlantı** — gerçek kullanıcılardan gerçek MR
-  verisi almadan önce netleştirilmesi gereken bir konu, henüz çözülmedi.
-- **Otomatik veri silme politikasının yazılı hale getirilmesi** — kod şu an
-  girdi dosyasını işlem bitince siliyor ama bu bir KVKK metnine dökülmedi.
+  verisi almadan önce netleştirilmesi gereken bir konu; taslak metin
+  `docs/KULLANIM_SARTLARI.md`'de hazır, bir avukat/KVKK danışmanına
+  gönderildi, cevap bekleniyor.
+
+Ayrıca opsiyonel bir **Docker ile kurulum** yolu eklendi (native WSL
+kurulumunun yerine değil, ona ek — bkz. `docs/DOCKER_KURULUM.md`); henüz
+gerçek bir GPU üzerinde uçtan uca test edilmedi.
 
 ---
 
-*Bu doküman 2026-08-20 itibarıyla doğrulanmış komutları içerir. app.py,
-export_utils.py, generate_report.py dosyalarının TAM içeriği için
-`C:\Users\LENOVO\turkbrain\` klasörüne bak — bu runbook'ta tekrar
-yapıştırılmadı ki iki kopya birbirinden sapmasın; güncel dosyalar her zaman
-o klasörde.*
+*Bu doküman 2026-08-23 itibarıyla doğrulanmış komutları içerir (v2:
+`install_fastsurfer.sh`'ye hd-bet/quickshear/flask/openpyxl/weasyprint
+kalıcı olarak eklendi; ayrıca opsiyonel Docker kurulumu — bkz.
+`docs/DOCKER_KURULUM.md`). app.py, export_utils.py, generate_report.py
+dosyalarının TAM içeriği için `C:\Users\LENOVO\turkbrain\` klasörüne bak —
+bu runbook'ta tekrar yapıştırılmadı ki iki kopya birbirinden sapmasın;
+güncel dosyalar her zaman o klasörde.*

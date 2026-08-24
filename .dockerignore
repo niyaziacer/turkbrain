@@ -1,0 +1,46 @@
+# türkbrain — .dockerignore
+# Amaç: `docker build` sırasında Docker daemon'a gönderilen build context'e
+# yanlışlıkla hasta verisi ya da gereksiz büyük klasörler karışmasın.
+# .gitignore ile AYNI mantık, aynı riskli klasörler — biri güncellenirse
+# diğeri de güncellenmeli.
+
+.git/
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# --- Hasta verisi / çalışma zamanı çıktıları ---
+webapp_uploads/
+webapp_output/
+webapp_jobs.sqlite3
+flask_secret.key
+data/
+output/
+*_stats/
+*.nii
+*.nii.gz
+*.mgz
+*.stats
+*.lta
+*.surf
+*.w
+report_*.html
+
+# --- Dış bağımlılıklar / lisans (imaja gömülmez, runtime'da mount edilir) ---
+FastSurfer/
+freesurfer/
+license.txt
+
+# --- İmaj için gereksiz olan repo dosyaları ---
+docs/screenshots/
+*.docx
+*.pdf
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+README.md
+RUNBOOK.md

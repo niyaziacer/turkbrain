@@ -58,14 +58,22 @@ from export_utils import build_xlsx_bytes, build_pdf_bytes, build_zip_bytes  # n
 
 # ---------------------------------------------------------------------------
 # Yapılandırma (kendi ortamına göre gerekirse değiştir)
+#
+# Tüm yollar ortam değişkeni ile EZİLEBİLİR (Docker imajı bunları
+# docker-compose.yml üzerinden ayarlıyor); hiçbiri ayarlanmazsa varsayılan
+# değerler, bugüne kadarki WSL/native kurulumun sabit-kodlanmış davranışıyla
+# BİREBİR aynıdır — yani mevcut kurulumlar hiçbir değişiklik yapmadan
+# çalışmaya devam eder.
 # ---------------------------------------------------------------------------
-BASE_DIR = Path.home() / "turkbrain"
-FASTSURFER_DIR = BASE_DIR / "FastSurfer"
+BASE_DIR = Path(os.environ.get("TURKBRAIN_BASE_DIR", str(Path.home() / "turkbrain")))
+FASTSURFER_DIR = Path(os.environ.get("TURKBRAIN_FASTSURFER_DIR", str(BASE_DIR / "FastSurfer")))
 UPLOAD_DIR = BASE_DIR / "webapp_uploads"
 OUTPUT_DIR = BASE_DIR / "webapp_output"
 DB_PATH = BASE_DIR / "webapp_jobs.sqlite3"
 SECRET_KEY_PATH = BASE_DIR / "flask_secret.key"
-FS_LICENSE = Path.home() / "freesurfer" / "license.txt"
+FS_LICENSE = Path(os.environ.get("TURKBRAIN_FS_LICENSE", str(Path.home() / "freesurfer" / "license.txt")))
+FREESURFER_HOME_DIR = os.environ.get("TURKBRAIN_FREESURFER_HOME", str(Path.home() / "freesurfer"))
+FASTSURFER_PY_BIN = os.environ.get("TURKBRAIN_PYTHON_BIN", "python3.12")
 GENERATE_REPORT = Path(__file__).parent / "generate_report.py"
 MAX_UPLOAD_MB = 500
 ALLOWED_EXT = {".nii", ".gz"}
@@ -323,7 +331,7 @@ def run_fastsurfer_job(job_id, input_path):
             "--sid", sid,
             "--sd", str(OUTPUT_DIR),
             "--fs_license", str(FS_LICENSE),
-            "--py", "python3.12",
+            "--py", FASTSURFER_PY_BIN,
             "--seg_only",
             "--vox_size", "1",  # ÖNEMLİ: kuyruk süresini öngörülebilir tutmak için
                                   # her zaman 1mm'e standardize ediyoruz (native
@@ -331,7 +339,7 @@ def run_fastsurfer_job(job_id, input_path):
         ]
         env = os.environ.copy()
         env["FASTSURFER_HOME"] = str(FASTSURFER_DIR)
-        env["FREESURFER_HOME"] = str(Path.home() / "freesurfer")
+        env["FREESURFER_HOME"] = FREESURFER_HOME_DIR
 
         proc = subprocess.run(
             cmd, cwd=str(FASTSURFER_DIR), env=env,
